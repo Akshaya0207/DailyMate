@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyMate - Smart Scheduler & Personal Diary</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Auth Container -->
+    <div id="auth-container" class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1><i class="fas fa-calendar-check"></i> DailyMate</h1>
+                <p>Smart Scheduler & Personal Diary</p>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form">
+                <h2>Welcome Back</h2>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="login-email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-primary">Sign In</button>
+                <p class="auth-switch">Don't have an account? <a href="#" id="show-register">Sign Up</a></p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form hidden">
+                <h2>Create Account</h2>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="register-email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="register-password" placeholder="Password (min 6 chars)" required>
+                </div>
+                <button type="submit" class="btn-primary">Create Account</button>
+                <p class="auth-switch">Already have an account? <a href="#" id="show-login">Sign In</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container" class="app-container hidden">
+        <!-- App Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="app-title">DailyMate</div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="app-nav">
+            <div class="nav-left">
+                <button class="nav-btn active" data-tab="home">
+                    <i class="fas fa-home"></i> Home
+                </button>
+                <button class="nav-btn" data-tab="schedule">
+                    <i class="fas fa-calendar-alt"></i> Schedule
+                </button>
+                <button class="nav-btn" data-tab="diary">
+                    <i class="fas fa-book"></i> Diary
+                </button>
+                <button class="nav-btn" data-tab="events">
+                    <i class="fas fa-star"></i> Events
+                </button>
+                <button class="nav-btn" data-tab="wellness">
+                    <i class="fas fa-heart"></i> Wellness
+                </button>
+                <button class="nav-btn" data-tab="calendar">
+                    <i class="fas fa-calendar"></i> Calendar View
+                </button>
+            </div>
+            
+            <div class="nav-right">
+                <div class="profile-dropdown">
+                    <div id="profile-icon" class="profile-icon">
+                        <span id="user-initial">U</span>
+                    </div>
+                    <div id="profile-menu" class="profile-menu">
+                        <div class="profile-menu-item" data-action="profile">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </div>
+                        <div class="profile-menu-item" data-action="theme">
+                            <i class="fas fa-palette"></i>
+                            <span>Theme</span>
+                            <div class="theme-toggle" id="theme-toggle"></div>
+                        </div>
+                        <div class="profile-menu-item" data-action="switch-account">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>Switch Account</span>
+                        </div>
+                        <div class="profile-menu-item" data-action="logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Home Tab -->
+            <div id="home-tab" class="tab-content active">
+                <div class="home-container">
+                    <div class="home-header">
+                        <h2>Welcome to DailyMate</h2>
+                        <p>Your Smart Scheduler & Personal Diary</p>
+                    </div>
+                    
+                    <div class="home-content">
+                        <!-- Inspirational Quote Section -->
+                        <div class="quote-section">
+                            <div class="quote-card">
+                                <i class="fas fa-quote-left quote-icon"></i>
+                                <p id="daily-quote">Loading your daily inspiration...</p>
+                                <span id="quote-author">- DailyMate</span>
+                            </div>
+                        </div>
+
+                        <!-- Today's Overview -->
+                        <div class="today-overview">
+                            <h3>Today's Overview</h3>
+                            <div class="overview-grid">
+                                <div class="overview-card">
+                                    <div class="overview-icon">
+                                        <i class="fas fa-tasks"></i>
+                                    </div>
+                                    <div class="overview-content">
+                                        <h4>Today's Tasks</h4>
+                                        <p id="today-tasks-count">0 tasks</p>
+                                    </div>
+                                </div>
+                                <div class="overview-card">
+                                    <div class="overview-icon">
+                                        <i class="fas fa-heart"></i>
+                                    </div>
+                                    <div class="overview-content">
+                                        <h4>Wellness Goals</h4>
+                                        <p id="today-mood">0/5 completed</p>
+                                    </div>
+                                </div>
+                                <div class="overview-card">
+                                    <div class="overview-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="overview-content">
+                                        <h4>Upcoming Events</h4>
+                                        <p id="upcoming-events">0 events</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <h3>Smart Scheduling</h3>
+                                <p>Create and manage your tasks with intelligent reminders and priority levels. Never miss an important deadline again.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <h3>Personal Diary</h3>
+                                <p>Write and organize your thoughts, experiences, and memories in a secure, private digital diary.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h3>Event Management</h3>
+                                <p>Organize and track important events like birthdays, meetings, and appointments with custom reminders.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <h3>Wellness Goals</h3>
+                                <p>Track daily wellness goals including exercise, hydration, sleep, and healthy habits for a balanced lifestyle.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="quick-stats">
+                            <h3>Your Quick Stats</h3>
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-number" id="total-tasks">0</div>
+                                    <div class="stat-label">Total Tasks</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number" id="completed-tasks">0</div>
+                                    <div class="stat-label">Completed</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number" id="pending-tasks">0</div>
+                                    <div class="stat-label">Pending</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-number" id="diary-entries">0</div>
+                                    <div class="stat-label">Diary Entries</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task-insights">
+                            <h3>Task Insights</h3>
+                            <div class="insights-grid">
+                                <div class="insight-card">
+                                    <div class="insight-icon">📊</div>
+                                    <div class="insight-content">
+                                        <h4>Completion Rate</h4>
+                                        <p id="completion-rate">0%</p>
+                                    </div>
+                                </div>
+                                <div class="insight-card">
+                                    <div class="insight-icon">🎯</div>
+                                    <div class="insight-content">
+                                        <h4>Most Active Category</h4>
+                                        <p id="top-category">None</p>
+                                    </div>
+                                </div>
+                                <div class="insight-card">
+                                    <div class="insight-icon">⚡</div>
+                                    <div class="insight-content">
+                                        <h4>Productivity Streak</h4>
+                                        <p id="productivity-streak">0 days</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="recent-activity">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-list" id="recent-activity-list">
+                                <div class="empty-state">
+                                    <i class="fas fa-info-circle"></i>
+                                    <p>No recent activity. Start by adding your first task or diary entry!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schedule Tab -->
+            <div id="schedule-tab" class="tab-content">
+                <div class="schedule-container">
+                    <div class="schedule-header">
+                        <h2>My Schedule</h2>
+                        <div class="schedule-controls">
+                            <div class="search-filter">
+                                <input type="text" id="task-search" placeholder="Search tasks..." class="search-input">
+                                <select id="category-filter" class="filter-select">
+                                    <option value="">All Categories</option>
+                                    <option value="work">💼 Work</option>
+                                    <option value="study">📚 Study</option>
+                                    <option value="health">🏥 Health</option>
+                                    <option value="personal">👤 Personal</option>
+                                    <option value="fitness">💪 Fitness</option>
+                                    <option value="social">👥 Social</option>
+                                    <option value="finance">💰 Finance</option>
+                                    <option value="other">📌 Other</option>
+                                </select>
+                                <select id="priority-filter" class="filter-select">
+                                    <option value="">All Priorities</option>
+                                    <option value="high">🔴 High</option>
+                                    <option value="medium">🟡 Medium</option>
+                                    <option value="low">🟢 Low</option>
+                                </select>
+                                <button id="clear-filters" class="btn-secondary" style="padding: 8px 12px; font-size: 12px;">
+                                    <i class="fas fa-times"></i> Clear
+                                </button>
+                            </div>
+                            <button id="add-task-btn" class="btn-primary">
+                                <i class="fas fa-plus"></i> Add Task
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Add Task Form -->
+                    <div id="add-task-form" class="task-form hidden">
+                        <h3>Add New Task</h3>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Task Title</label>
+                                <input type="text" id="task-title" placeholder="Enter task title" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Category</label>
+                                <select id="task-category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="work">💼 Work</option>
+                                    <option value="study">📚 Study</option>
+                                    <option value="health">🏥 Health</option>
+                                    <option value="personal">👤 Personal</option>
+                                    <option value="fitness">💪 Fitness</option>
+                                    <option value="social">👥 Social</option>
+                                    <option value="finance">💰 Finance</option>
+                                    <option value="other">📌 Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Date & Time</label>
+                                <input type="datetime-local" id="task-datetime" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Priority</label>
+                                <select id="task-priority">
+                                    <option value="low">🟢 Low</option>
+                                    <option value="medium" selected>🟡 Medium</option>
+                                    <option value="high">🔴 High</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Description (Optional)</label>
+                                <textarea id="task-description" placeholder="Add task description..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label>Tags (Optional)</label>
+                                <input type="text" id="task-tags" placeholder="Enter tags separated by commas">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="save-task-btn" class="btn-primary">Save Task</button>
+                            <button type="button" id="cancel-task-btn" class="btn-secondary">Cancel</button>
+                        </div>
+                    </div>
+
+                    <!-- Task List -->
+                    <div class="task-list" id="task-list">
+                        <!-- Tasks will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diary Tab -->
+            <div id="diary-tab" class="tab-content">
+                <div class="diary-container">
+                    <div class="diary-header">
+                        <h2>Personal Diary</h2>
+                        <button id="add-entry-btn" class="btn-primary">
+                            <i class="fas fa-plus"></i> New Entry
+                        </button>
+                    </div>
+
+                    <!-- Add Diary Entry Form -->
+                    <div id="add-entry-form" class="entry-form hidden">
+                        <h3>New Diary Entry</h3>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Date</label>
+                                <input type="date" id="entry-date" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Title</label>
+                                <input type="text" id="entry-title" placeholder="Entry title" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Content</label>
+                            <textarea id="entry-content" placeholder="Write your thoughts..." rows="8" required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="save-entry-btn" class="btn-primary">Save Entry</button>
+                            <button type="button" id="cancel-entry-btn" class="btn-secondary">Cancel</button>
+                        </div>
+                    </div>
+
+                    <!-- Diary Entries List -->
+                    <div class="entries-list" id="entries-list">
+                        <!-- Diary entries will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Tab -->
+            <div id="events-tab" class="tab-content">
+                <div class="events-container">
+                    <div class="events-header">
+                        <h2>Event Management</h2>
+                        <button id="add-event-btn" class="btn-primary">
+                            <i class="fas fa-plus"></i> Add Event
+                        </button>
+                    </div>
+
+                    <!-- Add Event Form -->
+                    <div id="add-event-form" class="event-form hidden">
+                        <h3>Add New Event</h3>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Event Title</label>
+                                <input type="text" id="event-title" placeholder="Enter event title" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Event Type</label>
+                                <select id="event-type" required>
+                                    <option value="">Select Type</option>
+                                    <option value="birthday">🎂 Birthday</option>
+                                    <option value="exam">📝 Exam</option>
+                                    <option value="meeting">🤝 Meeting</option>
+                                    <option value="appointment">🏥 Appointment</option>
+                                    <option value="celebration">🎉 Celebration</option>
+                                    <option value="deadline">⏰ Deadline</option>
+                                    <option value="other">📌 Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Date</label>
+                                <input type="date" id="event-date" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Time (Optional)</label>
+                                <input type="time" id="event-time">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Description</label>
+                                <textarea id="event-description" placeholder="Add event description..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label>Reminder</label>
+                                <select id="event-reminder">
+                                    <option value="none">No Reminder</option>
+                                    <option value="1h">1 Hour Before</option>
+                                    <option value="1d">1 Day Before</option>
+                                    <option value="1w">1 Week Before</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="save-event-btn" class="btn-primary">Save Event</button>
+                            <button type="button" id="cancel-event-btn" class="btn-secondary">Cancel</button>
+                        </div>
+                    </div>
+
+                    <!-- Events List -->
+                    <div class="events-list" id="events-list">
+                        <!-- Events will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wellness Tab -->
+            <div id="wellness-tab" class="tab-content">
+                <div class="wellness-container">
+                    <div class="wellness-header">
+                        <h2>Wellness & Health Tips</h2>
+                    </div>
+
+                    <!-- Daily Wellness Goals -->
+                    <div class="wellness-goals">
+                        <h3>Today's Wellness Goals</h3>
+                        <p style="text-align: center; margin-bottom: 20px;" class="wellness-description">Complete these daily wellness goals to maintain a healthy lifestyle! 🌟</p>
+                        <div class="goals-grid">
+                            <div class="goal-card" id="yoga-goal">
+                                <div class="goal-icon">🧘</div>
+                                <div class="goal-content">
+                                    <h4>Yoga/Stretching</h4>
+                                    <p>Take 10 minutes for yoga or stretching to improve flexibility and reduce stress</p>
+                                    <div class="goal-progress">
+                                        <button class="goal-btn" data-goal="yoga">Mark Complete</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="goal-card" id="steps-goal">
+                                <div class="goal-icon">🚶</div>
+                                <div class="goal-content">
+                                    <h4>Daily Steps</h4>
+                                    <p>Aim for 10,000 steps today to stay active and boost your energy</p>
+                                    <div class="goal-progress">
+                                        <button class="goal-btn" data-goal="steps">Mark Complete</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="goal-card" id="sleep-goal">
+                                <div class="goal-icon">💤</div>
+                                <div class="goal-content">
+                                    <h4>Quality Sleep</h4>
+                                    <p>Get 6-8 hours of quality sleep for better health and productivity</p>
+                                    <div class="goal-progress">
+                                        <button class="goal-btn" data-goal="sleep">Mark Complete</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="goal-card" id="water-goal">
+                                <div class="goal-icon">💧</div>
+                                <div class="goal-content">
+                                    <h4>Hydration</h4>
+                                    <p>Drink 2-3 liters of water to stay hydrated and maintain good health</p>
+                                    <div class="goal-progress">
+                                        <button class="goal-btn" data-goal="water">Mark Complete</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="goal-card" id="meals-goal">
+                                <div class="goal-icon">🍎</div>
+                                <div class="goal-content">
+                                    <h4>Healthy Meals</h4>
+                                    <p>Eat balanced meals throughout the day to maintain energy and nutrition</p>
+                                    <div class="goal-progress">
+                                        <button class="goal-btn" data-goal="meals">Mark Complete</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daily Wellness Tips -->
+                    <div class="wellness-tips">
+                        <h3>Today's Wellness Tip</h3>
+                        <div class="tip-card" id="daily-tip">
+                            <div class="tip-icon">💡</div>
+                            <div class="tip-content">
+                                <p id="tip-text">Loading wellness tip...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar Tab -->
+            <div id="calendar-tab" class="tab-content">
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <h2>Calendar View</h2>
+                        <div class="calendar-nav">
+                            <button id="prev-month" class="btn-secondary">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span id="current-month">January 2024</span>
+                            <button id="next-month" class="btn-secondary">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Calendar will be dynamically generated -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Permission Modal -->
+    <div id="notification-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Enable Notifications</h3>
+            <p>DailyMate would like to send you notifications for your scheduled tasks.</p>
+            <div class="modal-actions">
+                <button id="enable-notifications" class="btn-primary">Enable</button>
+                <button id="skip-notifications" class="btn-secondary">Skip</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html> 

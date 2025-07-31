@@ -1,0 +1,38 @@
+{
+  "name": "dailymate",
+  "version": "1.0.0",
+  "description": "Smart Scheduler & Personal Diary Web App using Firebase",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8000 -c-1",
+    "dev": "http-server -p 8000 -c-1 -o",
+    "build": "echo 'No build step required for vanilla JS app'",
+    "deploy": "echo 'Deploy to your preferred hosting service'"
+  },
+  "keywords": [
+    "scheduler",
+    "diary",
+    "firebase",
+    "javascript",
+    "web-app",
+    "productivity",
+    "notifications",
+    "calendar"
+  ],
+  "author": "DailyMate Team",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/dailymate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/dailymate/issues"
+  },
+  "homepage": "https://github.com/yourusername/dailymate#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+} 
